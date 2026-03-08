@@ -9,3 +9,7 @@ generate-proto:
 		--go_out=$(GO_OUT) \
 		--go-grpc_out=$(GO_OUT) \
 		$(PROTO_SRC)
+
+.PHONY: dc
+dc:
+	docker compose up --build
