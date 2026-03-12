@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bytes"
 	"encoding/json"
 	"log"
 	"net/http"
@@ -26,31 +25,19 @@ func HandleTripPreview(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	jsonBody, _ := json.Marshal(reqBody)
-	reader := bytes.NewReader(jsonBody)
-
 	tripService, err := grpc_clients.NewTripServiceClient()
 	if err != nil {
 		log.Fatalf("error starting grpc client %v", err)
 	}
 	defer tripService.Close()
 
-	//tripService.Client.PreviewTrip()
-
-	resp, err := http.Post("http://trip-service:8083/preview", "application/json", reader)
+	tripPreview, err := tripService.Client.PreviewTrip(r.Context(), reqBody.toProto())
 	if err != nil {
-		log.Println(err)
-		return
-	}
-	defer resp.Body.Close()
-
-	var respBody any
-	err = json.NewDecoder(resp.Body).Decode(&respBody)
-	if err != nil {
-		http.Error(w, "failed to parse JSON data", http.StatusBadRequest)
+		log.Printf("failed to preview a trip %s", err.Error())
+		http.Error(w, "failed to preview trip", http.StatusInternalServerError)
 		return
 	}
 
-	response := contracts.APIResponse{Data: respBody}
+	response := contracts.APIResponse{Data: tripPreview}
 	writeJSON(w, http.StatusCreated, response)
 }

@@ -1,20 +1,18 @@
 module ride-sharing
 
-go 1.24.0
-
-toolchain go1.24.2
+go 1.23.0
 
 require github.com/gorilla/websocket v1.5.3
 
 require (
 	go.mongodb.org/mongo-driver v1.17.9
-	google.golang.org/grpc v1.79.2
+	google.golang.org/grpc v1.76.0-dev
 	google.golang.org/protobuf v1.36.11
 )
 
 require (
-	golang.org/x/net v0.48.0 // indirect
-	golang.org/x/sys v0.39.0 // indirect
-	golang.org/x/text v0.32.0 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20251202230838-ff82c1b0f217 // indirect
+	golang.org/x/net v0.43.0 // indirect
+	golang.org/x/sys v0.35.0 // indirect
+	golang.org/x/text v0.28.0 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20250707201910-8d1bb00bc6a7 // indirect
 )
